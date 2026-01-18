@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16
+    container_name: storeops_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: storeops
+      POSTGRES_PASSWORD: storeops
+      POSTGRES_DB: storeops
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+  redis:
+    image: redis:7
+    container_name: storeops_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+volumes:
+  db_data:
+

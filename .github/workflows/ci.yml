@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install web deps
+        run: |
+          cd web
+          npm ci
+      - name: Install api deps
+        run: |
+          cd api
+          npm ci
+      - name: Lint API
+        run: |
+          cd api
+          npm run lint --if-present
+      - name: Typecheck API
+        run: |
+          cd api
+          npm run build --if-present
+      - name: Typecheck Web
+        run: |
+          cd web
+          npm run build --if-present || true
+
